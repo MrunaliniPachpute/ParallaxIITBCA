@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Parallax World</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    background:#050816;
+    color:white;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.layer{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.sky{
+    background:
+    radial-gradient(circle at top,#4b6cb7,transparent 40%),
+    linear-gradient(#020024,#090979,#000);
+    z-index:1;
+}
+
+.stars{
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+    background-size:60px 60px;
+    opacity:.4;
+    z-index:2;
+}
+
+.moon{
+    width:220px;
+    height:220px;
+    background:#fff;
+    border-radius:50%;
+    position:absolute;
+    top:18%;
+    right:15%;
+    box-shadow:0 0 80px white;
+    z-index:3;
+}
+
+.hero-text{
+    z-index:5;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:70px;
+    letter-spacing:8px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:22px;
+}
+
+
+/* Sections */
+
+section{
+    min-height:100vh;
+    padding:100px 10%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.content{
+    max-width:800px;
+    background:rgba(255,255,255,.08);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+}
+
+h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.6;
+}
+
+
+/* Different worlds */
+
+.world1{
+    background:
+    linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa");
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+
+.world2{
+    background:
+    linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+
+.world3{
+    background:
+    linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455");
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+
+/* Floating objects */
+
+.floating{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:linear-gradient(45deg,#00f5ff,#ff00ff);
+    border-radius:50%;
+    filter:blur(1px);
+    animation:float 5s infinite ease-in-out;
+}
+
+.one{
+    top:20%;
+    left:10%;
+}
+
+.two{
+    bottom:20%;
+    right:10%;
+}
+
+@keyframes float{
+
+    50%{
+        transform:translateY(-40px);
+    }
+
+}
+
+
+footer{
+    padding:40px;
+    text-align:center;
+    background:#000;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="hero">
+
+<div class="layer sky"></div>
+<div class="layer stars"></div>
+
+<div class="moon"></div>
+
+<div class="hero-text">
+<h1>THE UNKNOWN</h1>
+<p>A journey beyond imagination</p>
+</div>
+
+</div>
+
+
+
+<section class="world1">
+
+<div class="floating one"></div>
+
+<div class="content">
+
+<h2>Ancient Forest</h2>
+
+<p>
+Explore a mysterious world where giant trees touch the sky,
+ancient civilizations hide secrets, and every step reveals
+a forgotten story.
+</p>
+
+</div>
+
+</section>
+
+
+
+
+<section class="world2">
+
+<div class="floating two"></div>
+
+<div class="content">
+
+<h2>Lost Civilization</h2>
+
+<p>
+Floating cities, forgotten technology, and impossible
+architecture create a world where humans and machines
+exist together.
+</p>
+
+</div>
+
+</section>
+
+
+
+
+<section class="world3">
+
+
+<div class="content">
+
+<h2>Beyond The Stars</h2>
+
+<p>
+The final destination is a universe filled with unknown
+planets, cosmic oceans, and endless possibilities.
+</p>
+
+</div>
+
+
+</section>
+
+
+
+<footer>
+Created with HTML + CSS + JavaScript
+</footer>
+
+
+
+<script>
+
+// smooth parallax movement
+
+window.addEventListener("scroll",()=>{
+
+let scroll = window.pageYOffset;
+
+document.querySelector(".moon").style.transform =
+`translateY(${scroll * 0.25}px)`;
+
+document.querySelector(".stars").style.transform =
+`translateY(${scroll * 0.15}px)`;
+
+document.querySelector(".hero-text").style.transform =
+`translateY(${scroll * 0.5}px)`;
+
+});
+
+
+</script>
+
+
+</body>
+</html>
